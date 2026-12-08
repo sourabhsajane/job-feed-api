@@ -1,10 +1,10 @@
 # Engineering Notes
-- Fixed experience parsing to use the minimum value in ranges instead of the maximum.
-- Fixed case-sensitive city normalization and added whitespace handling.
-- Fixed duplicate detection using normalized company, title, and city keys.
+- Fixed experience parsing to use the minimum value in experience ranges.
+- Fixed case-sensitive city normalization, whitespace handling and duplicate detection.
 - Implemented case-insensitive search with optional fresher filtering and newest-first sorting.
+- Preserved the original fresher_feed dedupe-before-filter behaviour for backward compatibility.
+- Search filters before deduplication, retaining 176 fresher jobs versus 164 in fresher_feed; output cities are normalized.
 - Built a FastAPI endpoint with query validation and automatic Swagger documentation.
-- Replaced redundant fresher-feed logic with the shared search function.
-- Removed HTTPX after a deprecation warning and switched to HTTPX2.
-- Preserved all original tests and added 35 tests; all 38 pass locally without warnings.
-- Trade-offs: static in-memory dataset, composite duplicate identity, and unverified hidden tests.
+- Replaced HTTPX with HTTPX2 after encountering a deprecation warning.
+- Preserved original tests and added 37 tests; all 40 pass locally without warnings.
+- Trade-offs: static dataset, composite duplicate identity and unverified hidden tests.

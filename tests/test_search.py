@@ -145,3 +145,52 @@ def test_search_returns_independent_records(jobs):
     results[0]["title"] = "Modified title"
 
     assert all(job["title"] != "Modified title" for job in jobs)
+
+def test_fresher_feed_preserves_original_deduplication_order():
+    from jobfeed.feed import fresher_feed
+
+    jobs = [
+        {
+            "company": "Acme Labs",
+            "title": "Java Developer",
+            "city": "Pune",
+            "experience": "3-5 years",
+            "posted_on": "2026-11-10",
+        },
+        {
+            "company": "Acme Labs",
+            "title": "Java Developer",
+            "city": "Pune",
+            "experience": "0-2 years",
+            "posted_on": "2026-11-12",
+        },
+    ]
+
+    assert fresher_feed(jobs) == []
+
+
+def test_search_retains_eligible_duplicate():
+    from jobfeed.feed import search
+
+    jobs = [
+        {
+            "company": "Acme Labs",
+            "title": "Java Developer",
+            "city": "Pune",
+            "experience": "3-5 years",
+            "posted_on": "2026-11-10",
+        },
+        {
+            "company": "Acme Labs",
+            "title": "Java Developer",
+            "city": "Pune",
+            "experience": "0-2 years",
+            "posted_on": "2026-11-12",
+        },
+    ]
+
+    results = search(jobs)
+
+    assert len(results) == 1
+    assert results[0]["experience"] == "0-2 years"
+    assert results[0]["posted_on"] == "2026-11-12"

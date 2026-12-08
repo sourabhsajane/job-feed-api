@@ -44,9 +44,13 @@ def dedupe(jobs: list[dict]) -> list[dict]:
             unique_jobs.append(job)
 
     return unique_jobs
-def fresher_feed(jobs):
-    """Return unique fresher-eligible jobs, sorted newest first."""
-    return search(jobs)
+def fresher_feed(jobs: list[dict]) -> list[dict]:
+    """Return unique fresher jobs, preserving the original feed behaviour."""
+    return [
+        dict(job, city=normalize_city(job["city"]))
+        for job in dedupe(jobs)
+        if is_fresher(job)
+    ]
 
 
 def search(
